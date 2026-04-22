@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AidGrid – Real-Time Disaster Help</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&display=swap" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       GLOBAL ELEMENTS
+  ══════════════════════════════════════════ -->
+
+  <!-- Progress ribbon -->
+  <div class="progress-ribbon" id="progressRibbon">
+    <div class="ribbon-inner">
+      <div class="ribbon-step active" data-step="0">
+        <div class="step-dot"></div>
+        <span>Home</span>
+      </div>
+      <div class="ribbon-connector"></div>
+      <div class="ribbon-step" data-step="1">
+        <div class="step-dot"></div>
+        <span>SOS</span>
+      </div>
+      <div class="ribbon-connector"></div>
+      <div class="ribbon-step" data-step="2">
+        <div class="step-dot"></div>
+        <span>Broadcast</span>
+      </div>
+      <div class="ribbon-connector"></div>
+      <div class="ribbon-step" data-step="3">
+        <div class="step-dot"></div>
+        <span>Map</span>
+      </div>
+      <div class="ribbon-connector"></div>
+      <div class="ribbon-step" data-step="4">
+        <div class="step-dot"></div>
+        <span>Matched</span>
+      </div>
+      <div class="ribbon-connector"></div>
+      <div class="ribbon-step" data-step="5">
+        <div class="step-dot"></div>
+        <span>Help Coming</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live status bar -->
+  <div class="status-bar" id="statusBar">
+    <div class="status-bar-inner">
+      <span class="status-live-dot"></span>
+      <span class="status-text">SYSTEM LIVE</span>
+      <span class="status-divider">·</span>
+      <span class="status-ticker" id="statusTicker">342 active volunteers · 17 ongoing incidents · Last update 2s ago</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 0 — LANDING
+  ══════════════════════════════════════════ -->
+  <section class="screen active" id="screen-landing">
+
+    <div class="landing-layout">
+
+      <!-- Left: Hero text -->
+      <div class="landing-hero">
+        <div class="landing-badge">
+          <span class="badge-pulse"></span>
+          <span>LIVE NETWORK ACTIVE</span>
+        </div>
+
+        <h1 class="landing-title">
+          AidGrid
+        </h1>
+
+        <p class="landing-tagline">
+          Real-time disaster coordination.<br/>
+          <em>Because every second matters.</em>
+        </p>
+
+        <p class="landing-desc">
+          A peer-to-peer emergency response network connecting victims to volunteers,
+          resources to relief — all in real time. No bureaucracy. No delay.
+        </p>
+
+        <div class="landing-actions">
+          <button class="btn-sos" onclick="goToSOS()">
+            <span class="btn-sos-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            Send SOS
+          </button>
+
+          <button class="btn-help" onclick="goToHelp()">
+            <span class="btn-help-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            I Want to Help
+          </button>
+        </div>
+
+        <div class="landing-stats">
+          <div class="stat-item">
+            <span class="stat-number">2.4k</span>
+            <span class="stat-label">Volunteers</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Response Rate</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">< 4 min</span>
+            <span class="stat-label">Avg. Match Time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live incident feed -->
+      <div class="landing-feed">
+        <div class="feed-header">
+          <span class="feed-title">Live Incidents</span>
+          <span class="feed-count">17 active</span>
+        </div>
+
+        <div class="feed-list">
+          <div class="feed-item feed-critical">
+            <div class="feed-item-dot red"></div>
+            <div class="feed-item-body">
+              <div class="feed-item-title">Flood — Kurla West, Mumbai</div>
+              <div class="feed-item-meta">12 people · <span class="tag-critical">CRITICAL</span> · 3 min ago</div>
+            </div>
+            <div class="feed-item-status matching">Matching</div>
+          </div>
+
+          <div class="feed-item">
+            <div class="feed-item-dot amber"></div>
+            <div class="feed-item-body">
+              <div class="feed-item-title">Medical — Dharavi</div>
+              <div class="feed-item-meta">4 people · <span class="tag-warning">URGENT</span> · 7 min ago</div>
+            </div>
+            <div class="feed-item-status transit">In Transit</div>
+          </div>
+
+          <div class="feed-item">
+            <div class="feed-item-dot green"></div>
+            <div class="feed-item-body">
+              <div class="feed-item-title">Fire — Andheri Industrial</div>
+              <div class="feed-item-meta">8 people · <span class="tag-resolved">CONTAINED</span> · 14 min ago</div>
+            </div>
+            <div class="feed-item-status resolved">Resolved</div>
+          </div>
+
+          <div class="feed-item">
+            <div class="feed-item-dot red"></div>
+            <div class="feed-item-body">
+              <div class="feed-item-title">Flood — Sion, Mumbai</div>
+              <div class="feed-item-meta">6 people · <span class="tag-critical">CRITICAL</span> · 16 min ago</div>
+            </div>
+            <div class="feed-item-status matching">Matching</div>
+          </div>
+
+          <div class="feed-item">
+            <div class="feed-item-dot amber"></div>
+            <div class="feed-item-body">
+              <div class="feed-item-title">Evacuation — Chembur</div>
+              <div class="feed-item-meta">22 people · <span class="tag-warning">URGENT</span> · 21 min ago</div>
+            </div>
+            <div class="feed-item-status transit">In Transit</div>
+          </div>
+        </div>
+
+        <div class="feed-map-preview">
+          <svg width="100%" height="160" viewBox="0 0 360 160" id="previewMap">
+            <!-- Grid lines -->
+            <line x1="0" y1="40" x2="360" y2="40" stroke="#e8ecf0" stroke-width="1"/>
+            <line x1="0" y1="80" x2="360" y2="80" stroke="#e8ecf0" stroke-width="1"/>
+            <line x1="0" y1="120" x2="360" y2="120" stroke="#e8ecf0" stroke-width="1"/>
+            <line x1="90" y1="0" x2="90" y2="160" stroke="#e8ecf0" stroke-width="1"/>
+            <line x1="180" y1="0" x2="180" y2="160" stroke="#e8ecf0" stroke-width="1"/>
+            <line x1="270" y1="0" x2="270" y2="160" stroke="#e8ecf0" stroke-width="1"/>
+
+            <!-- Roads -->
+            <path d="M 0 80 Q 90 65 180 80 Q 270 95 360 80" stroke="#d0d8e4" stroke-width="3" fill="none"/>
+            <path d="M 60 0 Q 80 80 60 160" stroke="#d0d8e4" stroke-width="2" fill="none"/>
+            <path d="M 200 0 Q 190 80 210 160" stroke="#d0d8e4" stroke-width="2" fill="none"/>
+
+            <!-- Victim markers (red) -->
+            <circle cx="110" cy="75" r="7" fill="#EF4444" opacity="0.9"/>
+            <circle cx="110" cy="75" r="7" fill="none" stroke="#EF4444" stroke-width="2" class="map-ping"/>
+            <circle cx="240" cy="50" r="7" fill="#EF4444" opacity="0.9"/>
+            <circle cx="240" cy="50" r="7" fill="none" stroke="#EF4444" stroke-width="2" class="map-ping" style="animation-delay:.4s"/>
+
+            <!-- Volunteer markers (green) -->
+            <circle cx="155" cy="100" r="7" fill="#10B981" opacity="0.9"/>
+            <circle cx="155" cy="100" r="7" fill="none" stroke="#10B981" stroke-width="2" class="map-ping" style="animation-delay:.2s"/>
+            <circle cx="290" cy="90" r="7" fill="#10B981" opacity="0.9"/>
+
+            <!-- Resource markers (blue) -->
+            <rect x="68" y="50" width="14" height="14" rx="3" fill="#3B82F6" opacity="0.9"/>
+            <rect x="195" y="115" width="14" height="14" rx="3" fill="#3B82F6" opacity="0.9"/>
+
+            <!-- Connection lines -->
+            <line x1="155" y1="100" x2="110" y2="75" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+          </svg>
+          <div class="map-preview-label">Network coverage — Mumbai Region</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 1 — SOS FORM
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-sos">
+    <div class="screen-inner">
+
+      <button class="back-btn" onclick="goToScreen('landing')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+
+      <div class="sos-layout">
+
+        <div class="sos-card">
+          <div class="sos-card-header">
+            <div class="sos-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">Emergency SOS</h2>
+              <p class="card-subtitle">Verify your details before broadcasting</p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Location Detected
+              </label>
+              <div class="form-value-row">
+                <input class="form-input" type="text" value="Mumbai Flood Zone, Kurla West" id="locationInput"/>
+                <div class="location-badge">GPS</div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  People in Danger
+                </label>
+                <div class="counter-row">
+                  <button class="counter-btn" onclick="adjustCount(-1)">−</button>
+                  <span class="counter-val" id="peopleCount">7</span>
+                  <button class="counter-btn" onclick="adjustCount(1)">+</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Emergency Type
+                </label>
+                <div class="type-pills">
+                  <button class="type-pill active" data-type="Flood" onclick="selectType(this)">🌊 Flood</button>
+                  <button class="type-pill" data-type="Fire" onclick="selectType(this)">🔥 Fire</button>
+                  <button class="type-pill" data-type="Medical" onclick="selectType(this)">🏥 Medical</button>
+                  <button class="type-pill" data-type="Other" onclick="selectType(this)">⚡ Other</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Additional Notes (optional)</label>
+              <textarea class="form-textarea" placeholder="Describe your situation — trapped on rooftop, need boats, injured elderly…">Families trapped on 2nd floor. Water level rising fast. Need boats and medical support.</textarea>
+            </div>
+          </div>
+
+          <div class="sos-card-footer">
+            <div class="sos-disclaimer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Your location & info will be shared with verified volunteers only
+            </div>
+            <button class="btn-broadcast" id="broadcastBtn" onclick="sendSOS()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              Send Emergency SOS
+            </button>
+          </div>
+        </div>
+
+        <!-- Side info panel -->
+        <div class="sos-side">
+          <div class="side-card">
+            <div class="side-card-title">What happens next?</div>
+            <div class="timeline-mini">
+              <div class="tl-item">
+                <div class="tl-dot tl-red"></div>
+                <div>
+                  <div class="tl-title">SOS Broadcast</div>
+                  <div class="tl-desc">Request sent to all volunteers within 5km radius</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot tl-amber"></div>
+                <div>
+                  <div class="tl-title">AI Matching</div>
+                  <div class="tl-desc">Nearest available volunteer is auto-matched</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot tl-green"></div>
+                <div>
+                  <div class="tl-title">Help Dispatched</div>
+                  <div class="tl-desc">Volunteer en route, ETA sent to your location</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-card side-card-emergency">
+            <div class="side-card-title">Emergency Numbers</div>
+            <div class="emergency-nums">
+              <div class="em-num"><span class="em-label">Police</span><span class="em-val">100</span></div>
+              <div class="em-num"><span class="em-label">Ambulance</span><span class="em-val">108</span></div>
+              <div class="em-num"><span class="em-label">Fire</span><span class="em-val">101</span></div>
+              <div class="em-num"><span class="em-label">Disaster</span><span class="em-val">1078</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 2 — BROADCASTING
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-broadcast">
+    <div class="screen-inner center-content">
+      <div class="broadcast-card">
+        <div class="broadcast-ripple-wrap">
+          <div class="ripple r1"></div>
+          <div class="ripple r2"></div>
+          <div class="ripple r3"></div>
+          <div class="broadcast-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="broadcast-title">Broadcasting Request</h2>
+        <p class="broadcast-sub">Alerting volunteers within 5km radius…</p>
+
+        <div class="broadcast-progress">
+          <div class="bp-bar" id="bpBar"></div>
+        </div>
+
+        <div class="broadcast-steps" id="broadcastSteps">
+          <div class="bs-step active" id="bs1">
+            <div class="bs-dot"></div>
+            <span>Encrypting your location</span>
+            <div class="bs-check" id="bc1">✓</div>
+          </div>
+          <div class="bs-step" id="bs2">
+            <div class="bs-dot"></div>
+            <span>Notifying nearby volunteers</span>
+            <div class="bs-check" id="bc2">✓</div>
+          </div>
+          <div class="bs-step" id="bs3">
+            <div class="bs-dot"></div>
+            <span>Requesting resource allocation</span>
+            <div class="bs-check" id="bc3">✓</div>
+          </div>
+          <div class="bs-step" id="bs4">
+            <div class="bs-dot"></div>
+            <span>Running AI match algorithm</span>
+            <div class="bs-check" id="bc4">✓</div>
+          </div>
+        </div>
+
+        <div class="broadcast-stat-row">
+          <div class="bcast-stat">
+            <div class="bcast-stat-num" id="bcastVol">0</div>
+            <div class="bcast-stat-label">Volunteers Alerted</div>
+          </div>
+          <div class="bcast-stat">
+            <div class="bcast-stat-num" id="bcastRes">0</div>
+            <div class="bcast-stat-label">Resources Nearby</div>
+          </div>
+          <div class="bcast-stat">
+            <div class="bcast-stat-num" id="bcastDist">—</div>
+            <div class="bcast-stat-label">Nearest Volunteer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 3 — LIVE MAP
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-map">
+    <div class="screen-inner">
+      <div class="map-layout">
+
+        <!-- Sidebar -->
+        <div class="map-sidebar">
+          <div class="map-sidebar-header">
+            <h2 class="map-title">Live Response Map</h2>
+            <div class="map-live-badge">
+              <span class="live-pulse"></span> LIVE
+            </div>
+          </div>
+
+          <div class="legend-block">
+            <div class="legend-title">Map Legend</div>
+            <div class="legend-item">
+              <div class="legend-dot red"></div>
+              <span>Victims / SOS</span>
+              <span class="legend-count" id="lgVictims">3</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot green"></div>
+              <span>Volunteers</span>
+              <span class="legend-count" id="lgVolunteers">8</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-square blue"></div>
+              <span>Resources</span>
+              <span class="legend-count" id="lgResources">5</span>
+            </div>
+          </div>
+
+          <div class="map-incident-list">
+            <div class="mil-title">Active Near You</div>
+
+            <div class="mil-item my-sos">
+              <div class="mil-dot red blink-dot"></div>
+              <div class="mil-body">
+                <div class="mil-name">YOUR SOS — Kurla West</div>
+                <div class="mil-meta">Flood · 7 people · Just now</div>
+              </div>
+            </div>
+
+            <div class="mil-item">
+              <div class="mil-dot green"></div>
+              <div class="mil-body">
+                <div class="mil-name">Ravi Kumar — Volunteer</div>
+                <div class="mil-meta">400m away · Available</div>
+              </div>
+            </div>
+
+            <div class="mil-item">
+              <div class="mil-dot blue"></div>
+              <div class="mil-body">
+                <div class="mil-name">Food Relief Camp — Red Cross</div>
+                <div class="mil-meta">1.2km · 200 packs available</div>
+              </div>
+            </div>
+
+            <div class="mil-item">
+              <div class="mil-dot green"></div>
+              <div class="mil-body">
+                <div class="mil-name">Priya Nair — Volunteer</div>
+                <div class="mil-meta">780m away · Dispatched</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-find-match" onclick="goToMatch()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Find Best Match
+          </button>
+        </div>
+
+        <!-- Map area -->
+        <div class="map-area" id="mapArea">
+          <svg id="liveMap" width="100%" height="100%" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet">
+            <!-- Background -->
+            <rect width="600" height="480" fill="#f0f4f8"/>
+
+            <!-- Grid -->
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="480" fill="url(#grid)"/>
+
+            <!-- Water bodies -->
+            <ellipse cx="480" cy="380" rx="140" ry="80" fill="#bdd8f5" opacity="0.5"/>
+            <ellipse cx="100" cy="420" rx="90" ry="50" fill="#bdd8f5" opacity="0.4"/>
+
+            <!-- Zones (parks/buildings) -->
+            <rect x="100" y="60" width="120" height="80" rx="6" fill="#d1fae5" opacity="0.6"/>
+            <rect x="260" y="100" width="90" height="60" rx="6" fill="#e5e7eb" opacity="0.8"/>
+            <rect x="380" y="60" width="100" height="100" rx="6" fill="#e5e7eb" opacity="0.8"/>
+            <rect x="140" y="220" width="80" height="60" rx="6" fill="#e5e7eb" opacity="0.8"/>
+            <rect x="340" y="240" width="110" height="80" rx="6" fill="#d1fae5" opacity="0.6"/>
+
+            <!-- Roads (major) -->
+            <line x1="0" y1="180" x2="600" y2="180" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+            <line x1="0" y1="182" x2="600" y2="182" stroke="white" stroke-width="2" stroke-dasharray="20,15"/>
+            <line x1="200" y1="0" x2="200" y2="480" stroke="#cbd5e1" stroke-width="8"/>
+            <line x1="202" y1="0" x2="202" y2="480" stroke="white" stroke-width="2" stroke-dasharray="20,15"/>
+            <line x1="420" y1="0" x2="420" y2="480" stroke="#cbd5e1" stroke-width="6"/>
+
+            <!-- Roads (minor) -->
+            <line x1="0" y1="300" x2="600" y2="330" stroke="#dde3ec" stroke-width="4"/>
+            <line x1="80" y1="0" x2="120" y2="480" stroke="#dde3ec" stroke-width="3"/>
+            <line x1="320" y1="0" x2="300" y2="480" stroke="#dde3ec" stroke-width="3"/>
+
+            <!-- Road labels -->
+            <text x="50" y="174" font-size="9" fill="#94a3b8" font-family="DM Mono">EASTERN HIGHWAY</text>
+            <text x="205" y="100" font-size="9" fill="#94a3b8" font-family="DM Mono" transform="rotate(90,205,100)">MG ROAD</text>
+
+            <!-- Connection line (volunteer to victim) -->
+            <line x1="230" y1="200" x2="310" y2="240" stroke="#10B981" stroke-width="2" stroke-dasharray="6,4" opacity="0" id="matchLine">
+              <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1s" fill="freeze"/>
+            </line>
+
+            <!-- ─── VICTIM MARKERS (RED) ─── -->
+            <!-- Main SOS — Kurla West (user) -->
+            <circle cx="310" cy="240" r="10" fill="#EF4444" opacity="0.95" class="map-marker"/>
+            <circle cx="310" cy="240" r="10" fill="none" stroke="#EF4444" stroke-width="2" class="map-ping ping-delay-0"/>
+            <circle cx="310" cy="240" r="10" fill="none" stroke="#EF4444" stroke-width="1" class="map-ping ping-delay-1"/>
+            <text x="324" y="245" font-size="10" fill="#EF4444" font-weight="600" font-family="DM Sans">You</text>
+
+            <!-- Victim 2 -->
+            <circle cx="150" cy="160" r="8" fill="#EF4444" opacity="0.8" class="map-marker"/>
+            <circle cx="150" cy="160" r="8" fill="none" stroke="#EF4444" stroke-width="2" class="map-ping ping-delay-2"/>
+            <text x="162" y="164" font-size="9" fill="#EF4444" font-family="DM Sans">SOS</text>
+
+            <!-- Victim 3 -->
+            <circle cx="470" cy="160" r="8" fill="#EF4444" opacity="0.8" class="map-marker"/>
+            <circle cx="470" cy="160" r="8" fill="none" stroke="#EF4444" stroke-width="2" class="map-ping ping-delay-3"/>
+
+            <!-- ─── VOLUNTEER MARKERS (GREEN) ─── -->
+            <!-- Nearest volunteer -->
+            <circle cx="230" cy="200" r="10" fill="#10B981" opacity="0.95" class="map-marker" id="volMarker1"/>
+            <circle cx="230" cy="200" r="10" fill="none" stroke="#10B981" stroke-width="2" class="map-ping ping-delay-1"/>
+            <text x="244" y="196" font-size="9" fill="#10B981" font-weight="600" font-family="DM Sans">Ravi K.</text>
+            <text x="244" y="207" font-size="8" fill="#10B981" font-family="DM Mono">400m</text>
+
+            <!-- Volunteer 2 -->
+            <circle cx="370" cy="130" r="8" fill="#10B981" opacity="0.8" class="map-marker"/>
+            <circle cx="370" cy="130" r="8" fill="none" stroke="#10B981" stroke-width="2" class="map-ping ping-delay-0"/>
+            <text x="382" y="134" font-size="9" fill="#10B981" font-family="DM Sans">Priya N.</text>
+
+            <!-- Volunteer 3 -->
+            <circle cx="100" cy="280" r="8" fill="#10B981" opacity="0.8" class="map-marker"/>
+
+            <!-- Volunteer 4 -->
+            <circle cx="520" cy="220" r="8" fill="#10B981" opacity="0.8" class="map-marker"/>
+
+            <!-- ─── RESOURCE MARKERS (BLUE) ─── -->
+            <!-- Resource 1 — Food camp -->
+            <rect x="112" y="105" width="16" height="16" rx="4" fill="#3B82F6" opacity="0.9" class="map-marker"/>
+            <text x="132" y="117" font-size="9" fill="#3B82F6" font-family="DM Sans">Food Camp</text>
+
+            <!-- Resource 2 — Medical -->
+            <rect x="355" y="285" width="16" height="16" rx="4" fill="#3B82F6" opacity="0.9" class="map-marker"/>
+            <text x="375" y="297" font-size="9" fill="#3B82F6" font-family="DM Sans">Medical</text>
+
+            <!-- Resource 3 — Shelter -->
+            <rect x="448" y="105" width="16" height="16" rx="4" fill="#3B82F6" opacity="0.9" class="map-marker"/>
+            <text x="468" y="117" font-size="9" fill="#3B82F6" font-family="DM Sans">Shelter</text>
+
+            <!-- Distance circle around user -->
+            <circle cx="310" cy="240" r="80" fill="none" stroke="#EF4444" stroke-width="1" stroke-dasharray="4,6" opacity="0.3"/>
+            <text x="345" y="165" font-size="9" fill="#EF4444" font-family="DM Mono" opacity="0.5">5km radius</text>
+          </svg>
+
+          <!-- Map controls -->
+          <div class="map-controls">
+            <button class="map-ctrl-btn">+</button>
+            <button class="map-ctrl-btn">−</button>
+            <button class="map-ctrl-btn" title="Center on me">⊙</button>
+          </div>
+
+          <!-- Map attribution -->
+          <div class="map-attr">AidGrid · Simulated Map · Mumbai Region</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 4 — SMART MATCHING
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-match">
+    <div class="screen-inner center-content">
+
+      <!-- Loading state -->
+      <div class="match-loading" id="matchLoading">
+        <div class="match-spinner">
+          <div class="spinner-ring"></div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h2 class="match-loading-title">Finding nearest help…</h2>
+        <p class="match-loading-sub">Analysing 23 volunteers · Calculating routes · Checking availability</p>
+        <div class="match-loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Result card (hidden initially) -->
+      <div class="match-result" id="matchResult">
+
+        <div class="match-success-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Match Found — Best Available Volunteer
+        </div>
+
+        <div class="match-card">
+          <div class="match-card-left">
+            <div class="match-avatar">RK</div>
+            <div class="match-badge-verified">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Verified
+            </div>
+          </div>
+          <div class="match-card-right">
+            <div class="match-name">Ravi Kumar</div>
+            <div class="match-role">First Responder · Certified Rescuer</div>
+            <div class="match-rating">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              <span class="rating-num">4.9</span>
+              <span class="rating-count">(142 rescues)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-stats-grid">
+          <div class="match-stat">
+            <div class="ms-icon green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="ms-val">400m</div>
+            <div class="ms-label">Distance</div>
+          </div>
+          <div class="match-stat">
+            <div class="ms-icon blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="ms-val">~6 min</div>
+            <div class="ms-label">ETA</div>
+          </div>
+          <div class="match-stat">
+            <div class="ms-icon amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="ms-val">+91-98xx</div>
+            <div class="ms-label">Contact</div>
+          </div>
+        </div>
+
+        <div class="match-equipment">
+          <div class="equip-title">Bringing with him</div>
+          <div class="equip-tags">
+            <span class="equip-tag">🚤 Rescue Boat</span>
+            <span class="equip-tag">🩹 First Aid Kit</span>
+            <span class="equip-tag">🔦 Flashlights ×4</span>
+            <span class="equip-tag">🧃 Food Packs ×10</span>
+          </div>
+        </div>
+
+        <div class="match-eta-bar">
+          <div class="eta-label">Ravi is on his way</div>
+          <div class="eta-track">
+            <div class="eta-fill" id="etaFill"></div>
+            <div class="eta-dot" id="etaDot">🏃</div>
+          </div>
+          <div class="eta-endpoints">
+            <span>Ravi's location</span>
+            <span>Your location</span>
+          </div>
+        </div>
+
+        <button class="btn-confirm-match" onclick="goToSuccess()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirm & Track Help
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 5 — SUCCESS / HELP ON THE WAY
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-success">
+    <div class="screen-inner center-content">
+      <div class="success-wrap">
+
+        <div class="success-icon-wrap">
+          <div class="success-ring r1"></div>
+          <div class="success-ring r2"></div>
+          <div class="success-checkmark">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+
+        <h1 class="success-title">Help Is On The Way</h1>
+        <p class="success-sub">Ravi Kumar is heading to your location. Stay calm and stay safe.</p>
+
+        <div class="success-card">
+          <div class="success-tracker">
+            <div class="tracker-step done">
+              <div class="tracker-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span>SOS Sent</span>
+            </div>
+            <div class="tracker-line done"></div>
+            <div class="tracker-step done">
+              <div class="tracker-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span>Broadcast</span>
+            </div>
+            <div class="tracker-line done"></div>
+            <div class="tracker-step done">
+              <div class="tracker-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span>Matched</span>
+            </div>
+            <div class="tracker-line active"></div>
+            <div class="tracker-step active">
+              <div class="tracker-dot pulse-dot">🏃</div>
+              <span>En Route</span>
+            </div>
+            <div class="tracker-line"></div>
+            <div class="tracker-step">
+              <div class="tracker-dot"></div>
+              <span>Arrived</span>
+            </div>
+          </div>
+
+          <div class="success-info-row">
+            <div class="si-block">
+              <div class="si-label">Volunteer</div>
+              <div class="si-val">Ravi Kumar</div>
+            </div>
+            <div class="si-block">
+              <div class="si-label">ETA</div>
+              <div class="si-val si-eta">~6 min</div>
+            </div>
+            <div class="si-block">
+              <div class="si-label">Case ID</div>
+              <div class="si-val si-mono">#CC-20482</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="success-tips">
+          <div class="tip-title">While you wait</div>
+          <div class="tip-list">
+            <div class="tip-item">
+              <span class="tip-icon">🔋</span>
+              <span>Keep your phone charged or in power-saving mode</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon">🌊</span>
+              <span>Move to highest accessible floor. Do not wade through water</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon">🚨</span>
+              <span>Signal from your window with a bright cloth when help arrives</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="btn-secondary" onclick="goToDashboard()">View Resource Dashboard</button>
+          <button class="btn-secondary outline" onclick="goToScreen('landing')">Back to Home</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 6 — VOLUNTEER / HELP SCREEN
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-help">
+    <div class="screen-inner">
+
+      <button class="back-btn" onclick="goToScreen('landing')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+
+      <div class="help-header">
+        <h2 class="section-title">Volunteer Dashboard</h2>
+        <p class="section-sub">3 incidents near you · Your impact: 18 people helped</p>
+      </div>
+
+      <div class="help-grid">
+        <!-- Urgent requests -->
+        <div class="help-request urgent">
+          <div class="hr-top">
+            <div class="hr-badge critical">CRITICAL</div>
+            <div class="hr-time">3 min ago</div>
+          </div>
+          <div class="hr-title">Flood — Kurla West</div>
+          <div class="hr-detail">7 people trapped · 2nd floor · Water rising</div>
+          <div class="hr-meta-row">
+            <span class="hr-dist">📍 400m away</span>
+            <span class="hr-type">🌊 Flood</span>
+          </div>
+          <button class="btn-accept" onclick="acceptRequest(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Accept & Respond
+          </button>
+        </div>
+
+        <div class="help-request">
+          <div class="hr-top">
+            <div class="hr-badge urgent">URGENT</div>
+            <div class="hr-time">7 min ago</div>
+          </div>
+          <div class="hr-title">Medical — Dharavi</div>
+          <div class="hr-detail">4 people · Elderly with injuries · Needs first aid</div>
+          <div class="hr-meta-row">
+            <span class="hr-dist">📍 780m away</span>
+            <span class="hr-type">🏥 Medical</span>
+          </div>
+          <button class="btn-accept" onclick="acceptRequest(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Accept & Respond
+          </button>
+        </div>
+
+        <div class="help-request">
+          <div class="hr-top">
+            <div class="hr-badge moderate">MODERATE</div>
+            <div class="hr-time">15 min ago</div>
+          </div>
+          <div class="hr-title">Evacuation — Chembur</div>
+          <div class="hr-detail">22 people · Need transport to shelter</div>
+          <div class="hr-meta-row">
+            <span class="hr-dist">📍 1.4km away</span>
+            <span class="hr-type">🚌 Evacuation</span>
+          </div>
+          <button class="btn-accept" onclick="acceptRequest(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Accept & Respond
+          </button>
+        </div>
+      </div>
+
+      <div class="resource-section">
+        <h3 class="resource-section-title">Resource Centers Near You</h3>
+        <div class="resource-cards">
+
+          <div class="resource-card">
+            <div class="resource-icon food">🍱</div>
+            <div class="resource-info">
+              <div class="resource-name">Food Packs</div>
+              <div class="resource-loc">Red Cross Camp · 1.2km</div>
+            </div>
+            <div class="resource-right">
+              <div class="resource-count">247</div>
+              <div class="resource-status available">Available</div>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon shelter">🏠</div>
+            <div class="resource-info">
+              <div class="resource-name">Shelter Capacity</div>
+              <div class="resource-loc">Municipal School · 0.8km</div>
+            </div>
+            <div class="resource-right">
+              <div class="resource-count">82</div>
+              <div class="resource-status available">Available</div>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon medical">💊</div>
+            <div class="resource-info">
+              <div class="resource-name">Medical Kits</div>
+              <div class="resource-loc">PHC Kurla · 0.5km</div>
+            </div>
+            <div class="resource-right">
+              <div class="resource-count">34</div>
+              <div class="resource-status transit">In Transit</div>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon water">🚤</div>
+            <div class="resource-info">
+              <div class="resource-name">Rescue Boats</div>
+              <div class="resource-loc">NDRF Base · 2.1km</div>
+            </div>
+            <div class="resource-right">
+              <div class="resource-count">6</div>
+              <div class="resource-status available">Available</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 7 — RESOURCE DASHBOARD
+  ══════════════════════════════════════════ -->
+  <section class="screen" id="screen-dashboard">
+    <div class="screen-inner">
+
+      <button class="back-btn" onclick="goToScreen('success')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+
+      <div class="dash-header">
+        <h2 class="section-title">Resource Dashboard</h2>
+        <p class="section-sub">Real-time inventory · Mumbai Region</p>
+        <div class="dash-last-update">Last updated: <span id="dashTime">just now</span></div>
+      </div>
+
+      <div class="dash-summary-row">
+        <div class="summary-card">
+          <div class="summary-icon green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="summary-num">342</div>
+            <div class="summary-label">Active Volunteers</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="summary-num">17</div>
+            <div class="summary-label">Active Incidents</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="summary-num">8</div>
+            <div class="summary-label">Shelter Centers</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <div class="summary-num">94%</div>
+            <div class="summary-label">Deployment Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-icon food">🍱</div>
+            <div>
+              <div class="dash-card-title">Food Packs</div>
+              <div class="dash-card-sub">MRE · Ready-to-eat meals</div>
+            </div>
+            <div class="resource-status available ml-auto">Available</div>
+          </div>
+          <div class="dash-number">1,240</div>
+          <div class="dash-label">Units in stock</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width: 68%; background: #10B981;"></div>
+          </div>
+          <div class="dash-bar-label"><span>68% capacity</span><span>1,240 / 1,800</span></div>
+          <div class="dash-locations">
+            <div class="dash-loc-item">
+              <span class="loc-dot blue"></span>Red Cross Camp, Dharavi
+              <span class="loc-qty">450 units</span>
+            </div>
+            <div class="dash-loc-item">
+              <span class="loc-dot blue"></span>Municipal Godown, Kurla
+              <span class="loc-qty">790 units</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-icon shelter">🏠</div>
+            <div>
+              <div class="dash-card-title">Shelter Capacity</div>
+              <div class="dash-card-sub">Safe evacuation centres</div>
+            </div>
+            <div class="resource-status available ml-auto">Available</div>
+          </div>
+          <div class="dash-number">640</div>
+          <div class="dash-label">Beds available</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width: 45%; background: #3B82F6;"></div>
+          </div>
+          <div class="dash-bar-label"><span>45% occupied</span><span>640 / 1,420 free</span></div>
+          <div class="dash-locations">
+            <div class="dash-loc-item">
+              <span class="loc-dot green"></span>Municipal School, Chembur
+              <span class="loc-qty">280 beds</span>
+            </div>
+            <div class="dash-loc-item">
+              <span class="loc-dot green"></span>Community Hall, Sion
+              <span class="loc-qty">360 beds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-icon medical">💊</div>
+            <div>
+              <div class="dash-card-title">Medical Kits</div>
+              <div class="dash-card-sub">First aid · Emergency supplies</div>
+            </div>
+            <div class="resource-status transit ml-auto">In Transit</div>
+          </div>
+          <div class="dash-number">186</div>
+          <div class="dash-label">Kits deployed</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width: 82%; background: #F59E0B;"></div>
+          </div>
+          <div class="dash-bar-label"><span>82% deployed</span><span>186 / 226 kits</span></div>
+          <div class="dash-locations">
+            <div class="dash-loc-item">
+              <span class="loc-dot amber"></span>PHC Kurla · <em>In transit to site</em>
+              <span class="loc-qty">34 kits</span>
+            </div>
+            <div class="dash-loc-item">
+              <span class="loc-dot blue"></span>KEM Hospital Field Unit
+              <span class="loc-qty">6 kits left</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-icon water">🚤</div>
+            <div>
+              <div class="dash-card-title">Rescue Boats</div>
+              <div class="dash-card-sub">Inflatable & motorised</div>
+            </div>
+            <div class="resource-status available ml-auto">Available</div>
+          </div>
+          <div class="dash-number">6</div>
+          <div class="dash-label">Boats ready</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width: 40%; background: #10B981;"></div>
+          </div>
+          <div class="dash-bar-label"><span>6 of 15 available</span><span>9 deployed</span></div>
+          <div class="dash-locations">
+            <div class="dash-loc-item">
+              <span class="loc-dot blue"></span>NDRF Base, Mankhurd
+              <span class="loc-qty">4 boats</span>
+            </div>
+            <div class="dash-loc-item">
+              <span class="loc-dot green"></span>Coast Guard Annex, Kurla
+              <span class="loc-qty">2 boats</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dash-footer">
+        <button class="btn-secondary" onclick="goToScreen('landing')">← Back to Home</button>
+        <div class="dash-footer-note">Data refreshes every 30 seconds · Source: AidGrid Network API</div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
